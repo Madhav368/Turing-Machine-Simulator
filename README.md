@@ -41,21 +41,4 @@ Add this configuration to test:
 
 **Input:** `1011` → **Output:** `1100` (increments 11 to 12 in binary)
 
-## Tech Stack
 
-| Technology | Purpose |
-|-----------|---------|
-| Vite 8 | Build tool |
-| React 19 | UI framework |
-| Tailwind CSS 3 | Styling |
-| Framer Motion | Animations |
-| Zustand | State management |
-| ReactFlow (@xyflow/react) | State diagram |
-
-
-
-
-    "q0,1": { "writeSymbol": "0", "direction": "R", "nextState": "q0" }
-  }
-}
-```
