@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #4A7B94;
+    color: #FFFFFF;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #3B6478;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D4C9B5;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #F5F0E8;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: #3B6478;
+    border: 1px solid #5A8DA3;
+    border-radius: 16px;
+  }
+
+  .glass-card-solid {
+    background: #2E5266;
+    border: 1px solid #4A7B94;
+    border-radius: 16px;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 rounded-xl font-medium text-sm transition-all duration-200;
+    background: #F5F0E8;
+    color: #2E5266;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-primary:hover {
+    background: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded-xl font-medium text-sm transition-all duration-200;
+    background: #4A7B94;
+    color: #FFFFFF;
+    border: 1px solid #5A8DA3;
+    font-weight: 600;
+  }
+
+  .btn-secondary:hover {
+    background: #5A8DA3;
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-icon {
+    @apply p-2.5 rounded-xl transition-all duration-200 flex items-center justify-center;
+    background: #4A7B94;
+    color: #FFFFFF;
+    border: 1px solid #5A8DA3;
+  }
+
+  .btn-icon:hover {
+    background: #5A8DA3;
+  }
+
+  .btn-icon:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 rounded-lg text-sm transition-all duration-200 outline-none;
+    background: #2E5266;
+    color: #FFFFFF;
+    border: 2px solid #4A7B94;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .input-field::placeholder {
+    color: #8BB8C9;
+  }
+
+  .input-field:focus {
+    border-color: #F5F0E8;
+    background: #264858;
+    box-shadow: 0 0 0 3px rgba(245, 240, 232, 0.2);
+  }
+
+  .section-title {
+    @apply text-xs font-bold uppercase tracking-wider mb-2;
+    color: #D4C9B5;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold;
+    background: #4A7B94;
+    color: #FFFFFF;
+    border: 1px solid #5A8DA3;
+  }
+
+  .tape-cell {
+    @apply flex items-center justify-center font-mono font-bold text-lg transition-all duration-200;
+    width: 48px;
+    height: 56px;
+    border-radius: 10px;
+    background: #2E5266;
+    border: 2px solid #4A7B94;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .tape-cell-active {
+    background: #F5F0E8;
+    color: #2E5266;
+    border-color: #F5F0E8;
+    box-shadow: 0 0 16px rgba(245, 240, 232, 0.5), 0 0 32px rgba(245, 240, 232, 0.2);
+    transform: scale(1.1);
+    font-weight: 800;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide;
+  }
+
+  .status-idle {
+    background: #4A7B94;
+    color: #D4C9B5;
+    border: 1px solid #5A8DA3;
+  }
+
+  .status-running {
+    background: #F5F0E8;
+    color: #2E5266;
+    font-weight: 800;
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .status-accepted {
+    background: #F5F0E8;
+    color: #2E5266;
+    font-weight: 800;
+  }
+
+  .status-rejected {
+    background: #2E5266;
+    color: #D4C9B5;
+    border: 2px solid #5A8DA3;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 8px rgba(245, 240, 232, 0.3); }
+    50% { box-shadow: 0 0 24px rgba(245, 240, 232, 0.6); }
+  }
+
+  /* ReactFlow custom styles */
+  .react-flow__node {
+    border-radius: 50% !important;
+  }
+
+  .react-flow__edge-path {
+    stroke: #8BB8C9 !important;
+    stroke-width: 2 !important;
+  }
+
+  .react-flow__background {
+    background: transparent !important;
+  }
+}
